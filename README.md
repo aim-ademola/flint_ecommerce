@@ -1,29 +1,98 @@
-# Flint Commerce Starter
+# 🛍️ Flint Commerce Starter
 
-Official starter template for building a production commerce application with
-the Flint ecosystem.
+The official starter template for building modern, production-ready e-commerce applications with the **Flint ecosystem**.
 
-## Stack
+Flint Commerce Starter demonstrates how **Flint Dart** and **Flint UI** work together to deliver a complete full-stack commerce solution with a customer storefront, powerful admin dashboard, and scalable backend API.
 
-- Flint Dart backend API
-- Flint UI admin dashboard
-- Flutter customer app contract
-- Shared commerce data model for products, orders, customers, auth, and admin workflows
+---
 
-## Routes
+## 🚀 Features
 
-- `/` storefront rendered with Flint UI
-- `/store` storefront catalog
-- `/admin` authenticated commerce dashboard
-- `/login` operator login
-- `/register` operator registration
-- `/api/catalog/products` product catalog JSON
-- `/api/orders` order API
-- `/api/admin/dashboard` admin dashboard JSON
+### Customer Storefront
 
-## UI Architecture
+* Browse products
+* Product catalog
+* Shopping experience
+* Authentication
+* Order management
+* Responsive web interface
 
-The browser entrypoint is intentionally small:
+### Admin Dashboard
+
+* Dashboard overview
+* Product management
+* Order management
+* Customer management
+* Authentication
+* Commerce analytics
+* Administrative workflows
+
+---
+
+## ⚙️ Tech Stack
+
+### Backend
+
+* **Flint Dart**
+* REST API
+* Routing
+* Middleware
+* Authentication
+* ORM
+* Validation
+
+### Frontend
+
+* **Flint UI**
+* Component-based architecture
+* Reactive UI
+* Resource-driven pages
+* Modern design system
+
+### Mobile
+
+* Flutter-ready API contract for customer applications
+
+---
+
+## 📁 Project Structure
+
+```text
+lib/
+├── api/
+├── config/
+├── controllers/
+├── models/
+├── routes/
+├── services/
+├── ui/
+│   ├── components/
+│   ├── controllers/
+│   ├── pages/
+│   └── resources/
+└── main.dart
+```
+
+---
+
+## 🌐 Application Routes
+
+| Route                   | Description             |
+| ----------------------- | ----------------------- |
+| `/`                     | Storefront Home         |
+| `/store`                | Product Catalog         |
+| `/admin`                | Commerce Administration |
+| `/login`                | Operator Login          |
+| `/register`             | Operator Registration   |
+| `/api/catalog/products` | Product Catalog API     |
+| `/api/orders`           | Order API               |
+| `/api/admin/dashboard`  | Dashboard API           |
+
+---
+
+## 🏗 UI Architecture
+
+The browser entry point is intentionally minimal.
 
 ```dart
 void main() {
@@ -31,56 +100,78 @@ void main() {
 }
 ```
 
-The UI controller owns the mount selector, page registry, and root design:
+Application bootstrapping is handled by:
 
 ```text
 lib/ui/controllers/flint_commerce_app_controller.dart
 ```
 
-Pages use the current Flint UI component API:
+The controller is responsible for:
 
-- `StatelessComponent`
-- `StatefulComponent`
-- `View build()`
-- `PageRegistry`
-- `ResourceController`
-- `ResourceView`
-- `DartStyle`
-- Flint UI form, table, badge, link, button, and layout primitives
+* Application bootstrapping
+* Route registration
+* Page rendering
+* Resource management
+* Theme initialization
+* Design system integration
 
-## Development
+---
 
-Install dependencies:
+## 🎨 Flint UI Components
+
+This starter uses the latest Flint UI architecture, including:
+
+* StatelessComponent
+* StatefulComponent
+* View build()
+* PageRegistry
+* ResourceController
+* ResourceView
+* DartStyle
+
+Along with a rich collection of reusable UI components:
+
+* Forms
+* Tables
+* Buttons
+* Links
+* Badges
+* Cards
+* Navigation
+* Layouts
+* Commerce components
+
+---
+
+## 💻 Development
+
+### Install dependencies
 
 ```bash
 dart pub get
 ```
 
-Analyze source:
+### Analyze the project
 
 ```bash
 dart analyze lib
 ```
 
-Build the Flint UI browser bundle:
+### Build the Flint UI web bundle
 
 ```bash
 dart run flint_dart:flint_dart web --build-only
 ```
 
-Start the server:
+### Start the application
 
 ```bash
 dart lib/main.dart
 ```
 
-Demo operator:
+---
 
-```text
-demo@flintdart.dev / password
-```
-
-## Seeders
+## 🌱 Database Seeders
 
 Seeder registry:
 
@@ -93,3 +184,43 @@ Run seeders:
 ```bash
 flint --db-seed
 ```
+
+---
+
+## 🔐 Demo Account
+
+```text
+Email:
+demo@flintdart.dev
+
+Password:
+password
+```
+
+---
+
+## 🎯 Purpose
+
+Flint Commerce Starter is designed to help developers quickly bootstrap a production-quality commerce platform using the Flint ecosystem.
+
+Whether you're building an online store, marketplace, SaaS platform, or enterprise commerce solution, this project provides a strong foundation that can be customized to your needs.
+
+---
+
+## 🤝 Contributing
+
+Contributions, feature requests, and bug reports are welcome.
+
+If you find an issue or have an idea for improvement, feel free to open an issue or submit a pull request.
+
+---
+
+## 📚 Learn More
+
+* Flint Dart — Backend framework for Dart developers.
+* Flint UI — Modern interactive web UI framework.
+* Flutter — Mobile applications powered by the same backend APIs.
+
+---
+
+Built with ❤️ using **Flint Dart** and **Flint UI**.
