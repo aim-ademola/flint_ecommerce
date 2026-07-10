@@ -1,0 +1,20 @@
+name: flint_commerce_starter
+description: Official Flint Commerce Starter built with Flint Dart, Flint UI, and Flutter.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.2.0
+
+dependencies:
+  flint_dart: ^1.1.19
+  flint_ui: ^0.1.12
+
+dev_dependencies:
+  test: ^1.25.0
+
+dependency_overrides:
+  flint_dart:
+    path: ../../flint_dart
+  flint_ui:
+    path: ../../flint_ui

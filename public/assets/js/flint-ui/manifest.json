@@ -1,0 +1,10 @@
+{
+  "mode": "page-bundles",
+  "fallback": "/assets/js/flint-ui/main.dart.js",
+  "pages": {
+    "CustomerDashboard": "/assets/js/flint-ui/pages/customer_dashboard.bfcd3225e2e6.dart.js",
+    "AdminDashboard": "/assets/js/flint-ui/pages/admin_dashboard.b9b224209210.dart.js",
+    "Login": "/assets/js/flint-ui/pages/login.6c287a13147a.dart.js",
+    "Storefront": "/assets/js/flint-ui/pages/storefront.93c9f27de9b0.dart.js"
+  }
+}
