@@ -411,6 +411,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.12.2",
+  "generatorVersion": "3.11.0",
+  "flutterRoot": "file:///C:/src/flutter",
+  "flutterVersion": "3.41.1",
   "pubCache": "file:///C:/Users/Aim/AppData/Local/Pub/Cache"
 }
