@@ -156,16 +156,18 @@ packages:
   flint_dart:
     dependency: "direct main"
     description:
-      path: "../../flint_dart"
-      relative: true
-    source: path
+      name: flint_dart
+      sha256: "4dbaa8b75365a442db92192634bb3803e966f8600249476b96dadeda98331ccb"
+      url: "https://pub.dev"
+    source: hosted
     version: "1.2.2"
   flint_ui:
     dependency: "direct main"
     description:
-      path: "../../flint_ui"
-      relative: true
-    source: path
+      name: flint_ui
+      sha256: ab55eb200eacb4fd8b5f65752884cd3e7db794191a10a8a498444fc492dd2ae0
+      url: "https://pub.dev"
+    source: hosted
     version: "0.1.15"
   frontend_server_client:
     dependency: transitive
