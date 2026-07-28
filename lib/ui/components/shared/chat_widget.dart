@@ -37,8 +37,10 @@ class ChatWidget extends StatefulComponent {
 
     try {
       final host = web.window.location.host;
-      final protocol = web.window.location.protocol == 'https:' ? 'wss:' : 'ws:';
-      final wsUrl = '$protocol//$host/api/chat/ws?email=${Uri.encodeComponent(email)}';
+      final protocol =
+          web.window.location.protocol == 'https:' ? 'wss:' : 'ws:';
+      final wsUrl =
+          '$protocol//$host/api/chat/ws?email=${Uri.encodeComponent(email)}';
 
       final ws = web.WebSocket(wsUrl);
       socket = ws;
@@ -55,7 +57,8 @@ class ChatWidget extends StatefulComponent {
 
           if (eventType == 'history' && eventData is List) {
             setState(() {
-              messages = eventData.map((m) => Map<String, dynamic>.from(m)).toList();
+              messages =
+                  eventData.map((m) => Map<String, dynamic>.from(m)).toList();
             });
             _scrollToBottom();
           } else if (eventType == 'message' && eventData is Map) {
@@ -175,7 +178,8 @@ class ChatWidget extends StatefulComponent {
         background: 'rgba(255, 255, 255, 0.95)',
         border: Border.all(color: '#e2e8f0'),
         radius: '20px',
-        shadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        shadow:
+            '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
         margin: EdgeInsets.only(bottom: '16px'),
         display: Display.flex,
         flexDirection: FlexDirection.column,
@@ -209,8 +213,14 @@ class ChatWidget extends StatefulComponent {
         ),
         Column(
           children: [
-            Text.strong('Aura Luxe Support', dartStyle: const DartStyle(fontSize: '15px', color: Colors.white)),
-            Text.p('Live Chat Support', dartStyle: const DartStyle(fontSize: '11px', color: '#e0e7ff', margin: EdgeInsets.all(0))),
+            Text.strong('Aura Luxe Support',
+                dartStyle:
+                    const DartStyle(fontSize: '15px', color: Colors.white)),
+            Text.p('Live Chat Support',
+                dartStyle: const DartStyle(
+                    fontSize: '11px',
+                    color: '#e0e7ff',
+                    margin: EdgeInsets.all(0))),
           ],
         ),
       ],
@@ -230,7 +240,11 @@ class ChatWidget extends StatefulComponent {
       children: [
         Text.p(
           'Welcome to live support. Please enter your email address to connect with an assistant.',
-          dartStyle: const DartStyle(fontSize: '14px', color: '#64748b', lineHeight: 1.5, margin: EdgeInsets.all(0)),
+          dartStyle: const DartStyle(
+              fontSize: '14px',
+              color: '#64748b',
+              lineHeight: 1.5,
+              margin: EdgeInsets.all(0)),
         ),
         Form(
           onSubmit: startChat,
@@ -248,7 +262,8 @@ class ChatWidget extends StatefulComponent {
                 border: Border.all(color: '#cbd5e1'),
                 fontSize: '14px',
               ),
-              dartStyle: const DartStyle(margin: EdgeInsets.only(bottom: '12px')),
+              dartStyle:
+                  const DartStyle(margin: EdgeInsets.only(bottom: '12px')),
             ),
             Button(
               child: 'Start Chat',
@@ -294,7 +309,10 @@ class ChatWidget extends StatefulComponent {
             if (messages.isEmpty)
               Text.p(
                 'Connecting to an administrator...',
-                dartStyle: const DartStyle(color: '#94a3b8', fontSize: '13px', textAlign: TextAlign.center),
+                dartStyle: const DartStyle(
+                    color: '#94a3b8',
+                    fontSize: '13px',
+                    textAlign: TextAlign.center),
               ),
             for (final msg in messages) _messageBubble(msg),
           ],
@@ -361,7 +379,8 @@ class ChatWidget extends StatefulComponent {
         Container(
           dartStyle: DartStyle(
             maxWidth: '80%',
-            padding: const EdgeInsets.symmetric(horizontal: '12px', vertical: '10px'),
+            padding: const EdgeInsets.symmetric(
+                horizontal: '12px', vertical: '10px'),
             radius: '14px',
             background: isAdmin ? '#f1f5f9' : '#e0e7ff',
             color: isAdmin ? '#1e293b' : '#312e81',

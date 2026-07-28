@@ -12,7 +12,7 @@ class CustomerDashboardPage extends StatefulComponent {
     );
   }
 
-  final Map<String, dynamic> _props;
+  Map<String, dynamic> _props;
   late final ResourceController<Map<String, dynamic>> _dashboard;
 
   final FormController addressForm = useForm({'shippingAddress': ''});
@@ -86,7 +86,10 @@ class CustomerDashboardPage extends StatefulComponent {
       final apiUser = snapshot.data?['user'];
       final sessionUser = customerSession.user ?? {};
       final user = apiUser is Map
-          ? {...sessionUser, ...apiUser.map((k, v) => MapEntry(k.toString(), v))}
+          ? {
+              ...sessionUser,
+              ...apiUser.map((k, v) => MapEntry(k.toString(), v))
+            }
           : sessionUser;
 
       final userName = user['name']?.toString() ?? 'Customer';
@@ -96,14 +99,20 @@ class CustomerDashboardPage extends StatefulComponent {
       final rawOrders = snapshot.data?['orders'];
       final orders = rawOrders is List
           ? rawOrders.whereType<Map>().map((o) {
-              return {for (final e in o.entries) e.key.toString(): e.value?.toString() ?? ''};
+              return {
+                for (final e in o.entries)
+                  e.key.toString(): e.value?.toString() ?? ''
+              };
             }).toList()
           : <Map<String, String>>[];
 
       final rawWishlist = snapshot.data?['wishlist'];
       final wishlist = rawWishlist is List
           ? rawWishlist.whereType<Map>().map((p) {
-              return {for (final e in p.entries) e.key.toString(): e.value?.toString() ?? ''};
+              return {
+                for (final e in p.entries)
+                  e.key.toString(): e.value?.toString() ?? ''
+              };
             }).toList()
           : <Map<String, String>>[];
 
@@ -162,24 +171,28 @@ class CustomerDashboardPage extends StatefulComponent {
                 ],
               ),
               Row(
-                dartStyle: const DartStyle(gap: '16px', alignItems: AlignItems.center),
+                dartStyle:
+                    const DartStyle(gap: '16px', alignItems: AlignItems.center),
                 children: [
                   Link(
                     href: '/store',
                     child: 'Shop',
-                    dartStyle: const DartStyle(color: '#475569', fontSize: '14px', fontWeight: 600),
+                    dartStyle: const DartStyle(
+                        color: '#475569', fontSize: '14px', fontWeight: 600),
                   ),
                   Link(
                     href: '/blogs',
                     child: 'Journal',
-                    dartStyle: const DartStyle(color: '#475569', fontSize: '14px', fontWeight: 600),
+                    dartStyle: const DartStyle(
+                        color: '#475569', fontSize: '14px', fontWeight: 600),
                   ),
                   Button(
                     child: 'Sign Out',
                     onPressed: (_) => signOut(),
                     variant: ButtonVariant.outline,
                     tone: Tone.neutral,
-                    dartStyle: const DartStyle(fontSize: '13px', height: '36px'),
+                    dartStyle:
+                        const DartStyle(fontSize: '13px', height: '36px'),
                   ),
                 ],
               ),
@@ -191,7 +204,8 @@ class CustomerDashboardPage extends StatefulComponent {
             dartStyle: const DartStyle(
               maxWidth: '960px',
               margin: EdgeInsets.symmetric(horizontal: 'auto', vertical: '0'),
-              padding: EdgeInsets.symmetric(horizontal: '24px', vertical: '40px'),
+              padding:
+                  EdgeInsets.symmetric(horizontal: '24px', vertical: '40px'),
               display: Display.grid,
               gap: '28px',
             ),
@@ -228,7 +242,8 @@ class CustomerDashboardPage extends StatefulComponent {
                   if (isLoading)
                     Text.span(
                       'Refreshing…',
-                      dartStyle: const DartStyle(color: '#94a3b8', fontSize: '13px'),
+                      dartStyle:
+                          const DartStyle(color: '#94a3b8', fontSize: '13px'),
                     ),
                 ],
               ),
@@ -286,7 +301,8 @@ class CustomerDashboardPage extends StatefulComponent {
                               width: '52px',
                               height: '52px',
                               radius: '50px',
-                              background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                              background:
+                                  'linear-gradient(135deg, #6366f1, #4f46e5)',
                               display: Display.flex,
                               alignItems: AlignItems.center,
                               justifyContent: JustifyContent.center,
@@ -296,7 +312,9 @@ class CustomerDashboardPage extends StatefulComponent {
                             ),
                             children: [
                               Text.span(
-                                userName.isNotEmpty ? userName[0].toUpperCase() : '?',
+                                userName.isNotEmpty
+                                    ? userName[0].toUpperCase()
+                                    : '?',
                               ),
                             ],
                           ),
@@ -340,7 +358,8 @@ class CustomerDashboardPage extends StatefulComponent {
                         children: [
                           Text.strong(
                             'Shipping Address',
-                            dartStyle: const DartStyle(fontSize: '16px', color: '#0f172a'),
+                            dartStyle: const DartStyle(
+                                fontSize: '16px', color: '#0f172a'),
                           ),
                           if (!editingAddress)
                             Button(
@@ -348,23 +367,27 @@ class CustomerDashboardPage extends StatefulComponent {
                               onPressed: (_) {
                                 setState(() {
                                   editingAddress = true;
-                                  addressForm.data['shippingAddress'] = shippingAddress;
+                                  addressForm.data['shippingAddress'] =
+                                      shippingAddress;
                                   addressStatus = '';
                                 });
                               },
                               variant: ButtonVariant.ghost,
                               tone: Tone.info,
-                              dartStyle: const DartStyle(fontSize: '13px', height: '30px'),
+                              dartStyle: const DartStyle(
+                                  fontSize: '13px', height: '30px'),
                             ),
                         ],
                       ),
                       if (addressStatus.isNotEmpty)
                         Container(
                           dartStyle: DartStyle(
-                            padding: const EdgeInsets.symmetric(horizontal: '12px', vertical: '10px'),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: '12px', vertical: '10px'),
                             radius: '8px',
                             background: addressSuccess ? '#ecfdf5' : '#fef2f2',
-                            border: Border.all(color: addressSuccess ? '#a7f3d0' : '#fecaca'),
+                            border: Border.all(
+                                color: addressSuccess ? '#a7f3d0' : '#fecaca'),
                             margin: const EdgeInsets.only(bottom: '12px'),
                           ),
                           children: [
@@ -407,7 +430,8 @@ class CustomerDashboardPage extends StatefulComponent {
                             TextField(
                               name: 'shippingAddress',
                               label: 'New Address',
-                              controller: addressForm.controller('shippingAddress'),
+                              controller:
+                                  addressForm.controller('shippingAddress'),
                               type: 'text',
                               placeholder: '123 Main St, City, Country',
                               dartStyle: const DartStyle(
@@ -418,7 +442,8 @@ class CustomerDashboardPage extends StatefulComponent {
                               inputDartStyle: const DartStyle(
                                 height: '44px',
                                 width: '100%',
-                                padding: EdgeInsets.symmetric(horizontal: '14px'),
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: '14px'),
                                 radius: '10px',
                                 border: Border.all(color: '#cbd5e1'),
                                 background: '#f8fafc',
@@ -436,7 +461,8 @@ class CustomerDashboardPage extends StatefulComponent {
                                   dartStyle: const DartStyle(
                                     height: '38px',
                                     radius: '8px',
-                                    background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                                    background:
+                                        'linear-gradient(135deg, #6366f1, #4f46e5)',
                                     color: Colors.white,
                                     fontSize: '13px',
                                     fontWeight: 700,
@@ -445,10 +471,12 @@ class CustomerDashboardPage extends StatefulComponent {
                                 ),
                                 Button(
                                   child: 'Cancel',
-                                  onPressed: (_) => setState(() => editingAddress = false),
+                                  onPressed: (_) =>
+                                      setState(() => editingAddress = false),
                                   variant: ButtonVariant.outline,
                                   tone: Tone.neutral,
-                                  dartStyle: const DartStyle(height: '38px', fontSize: '13px'),
+                                  dartStyle: const DartStyle(
+                                      height: '38px', fontSize: '13px'),
                                 ),
                               ],
                             ),
@@ -557,8 +585,11 @@ class CustomerDashboardPage extends StatefulComponent {
                                   : '—',
                               'total': 'USD ${order['total'] ?? '0.00'}',
                               'status': StatusBadge(
-                                label: order['paymentStatus'] ?? order['status'] ?? '',
-                                tone: _statusTone(order['paymentStatus'] ?? order['status']),
+                                label: order['paymentStatus'] ??
+                                    order['status'] ??
+                                    '',
+                                tone: _statusTone(
+                                    order['paymentStatus'] ?? order['status']),
                               ),
                               'fulfillment': StatusBadge(
                                 label: order['fulfillmentStatus'] ?? '',
@@ -583,17 +614,20 @@ class CustomerDashboardPage extends StatefulComponent {
                   Link(
                     href: '/store',
                     child: 'Shop',
-                    dartStyle: const DartStyle(color: '#64748b', fontSize: '13px'),
+                    dartStyle:
+                        const DartStyle(color: '#64748b', fontSize: '13px'),
                   ),
                   Link(
                     href: '/blogs',
                     child: 'Journal',
-                    dartStyle: const DartStyle(color: '#64748b', fontSize: '13px'),
+                    dartStyle:
+                        const DartStyle(color: '#64748b', fontSize: '13px'),
                   ),
                   Link(
                     href: '/',
                     child: 'Home',
-                    dartStyle: const DartStyle(color: '#64748b', fontSize: '13px'),
+                    dartStyle:
+                        const DartStyle(color: '#64748b', fontSize: '13px'),
                   ),
                 ],
               ),
@@ -626,7 +660,10 @@ class CustomerDashboardPage extends StatefulComponent {
       ),
       style: const {
         'transition': 'transform 0.2s ease, box-shadow 0.2s ease',
-        'hover': {'transform': 'translateY(-3px)', 'box-shadow': '0 8px 20px rgba(0,0,0,0.08)'},
+        'hover': {
+          'transform': 'translateY(-3px)',
+          'box-shadow': '0 8px 20px rgba(0,0,0,0.08)'
+        },
       },
       children: [
         Container(
@@ -698,11 +735,13 @@ class CustomerDashboardPage extends StatefulComponent {
       children: [
         Text.span(
           label,
-          dartStyle: const DartStyle(fontSize: '13px', color: '#64748b', fontWeight: 600),
+          dartStyle: const DartStyle(
+              fontSize: '13px', color: '#64748b', fontWeight: 600),
         ),
         Text.span(
           value.isNotEmpty ? value : '—',
-          dartStyle: const DartStyle(fontSize: '14px', color: '#0f172a', fontWeight: 500),
+          dartStyle: const DartStyle(
+              fontSize: '14px', color: '#0f172a', fontWeight: 500),
         ),
       ],
     );
@@ -743,7 +782,8 @@ class CustomerDashboardPage extends StatefulComponent {
             maxWidth: '650px',
             maxHeight: '90vh',
             overflowY: Overflow.auto,
-            shadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+            shadow:
+                '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
             display: Display.flex,
             flexDirection: FlexDirection.column,
           ),
@@ -751,7 +791,8 @@ class CustomerDashboardPage extends StatefulComponent {
             // Modal Header
             Container(
               dartStyle: const DartStyle(
-                padding: EdgeInsets.symmetric(horizontal: '24px', vertical: '20px'),
+                padding:
+                    EdgeInsets.symmetric(horizontal: '24px', vertical: '20px'),
                 borderBottom: Border.all(color: '#e2e8f0'),
                 display: Display.flex,
                 justifyContent: JustifyContent.between,
@@ -762,16 +803,21 @@ class CustomerDashboardPage extends StatefulComponent {
                   children: [
                     Text.strong(
                       'Order Details',
-                      dartStyle: const DartStyle(fontSize: '18px', color: '#0f172a'),
+                      dartStyle:
+                          const DartStyle(fontSize: '18px', color: '#0f172a'),
                     ),
                     Text.p(
                       '#${order['number']}',
-                      dartStyle: const DartStyle(fontSize: '13px', color: '#64748b', margin: EdgeInsets.only(top: '2px')),
+                      dartStyle: const DartStyle(
+                          fontSize: '13px',
+                          color: '#64748b',
+                          margin: EdgeInsets.only(top: '2px')),
                     ),
                   ],
                 ),
                 Row(
-                  dartStyle: const DartStyle(gap: '12px', alignItems: AlignItems.center),
+                  dartStyle: const DartStyle(
+                      gap: '12px', alignItems: AlignItems.center),
                   children: [
                     Link(
                       href: '/api/orders/${order['id']}/invoice',
@@ -813,7 +859,6 @@ class CustomerDashboardPage extends StatefulComponent {
               ),
               children: [
                 _orderTimeline(order),
-
                 Container(
                   dartStyle: const DartStyle(
                     display: Display.grid,
@@ -829,8 +874,21 @@ class CustomerDashboardPage extends StatefulComponent {
                         border: Border.all(color: '#e2e8f0'),
                       ),
                       children: [
-                        Text.strong('Delivery Address', dartStyle: const DartStyle(fontSize: '13px', color: '#475569', display: Display.block, margin: EdgeInsets.only(bottom: '8px'))),
-                        Text.p(order['shippingAddress']?.isNotEmpty == true ? order['shippingAddress']! : 'Standard Shipping', dartStyle: const DartStyle(fontSize: '13px', color: '#0f172a', lineHeight: 1.5, margin: EdgeInsets.all(0))),
+                        Text.strong('Delivery Address',
+                            dartStyle: const DartStyle(
+                                fontSize: '13px',
+                                color: '#475569',
+                                display: Display.block,
+                                margin: EdgeInsets.only(bottom: '8px'))),
+                        Text.p(
+                            order['shippingAddress']?.isNotEmpty == true
+                                ? order['shippingAddress']!
+                                : 'Standard Shipping',
+                            dartStyle: const DartStyle(
+                                fontSize: '13px',
+                                color: '#0f172a',
+                                lineHeight: 1.5,
+                                margin: EdgeInsets.all(0))),
                       ],
                     ),
                     Container(
@@ -841,17 +899,28 @@ class CustomerDashboardPage extends StatefulComponent {
                         border: Border.all(color: '#e2e8f0'),
                       ),
                       children: [
-                        Text.strong('Payment Summary', dartStyle: const DartStyle(fontSize: '13px', color: '#475569', display: Display.block, margin: EdgeInsets.only(bottom: '8px'))),
-                        _rowItem('Subtotal', 'USD ${(double.parse(order['total'] ?? '0') + double.parse(order['discount'] ?? '0')).toStringAsFixed(2)}'),
-                        _rowItem('Discount Applied', '- USD ${double.parse(order['discount'] ?? '0').toStringAsFixed(2)}', isRed: true),
+                        Text.strong('Payment Summary',
+                            dartStyle: const DartStyle(
+                                fontSize: '13px',
+                                color: '#475569',
+                                display: Display.block,
+                                margin: EdgeInsets.only(bottom: '8px'))),
+                        _rowItem('Subtotal',
+                            'USD ${(double.parse(order['total'] ?? '0') + double.parse(order['discount'] ?? '0')).toStringAsFixed(2)}'),
+                        _rowItem('Discount Applied',
+                            '- USD ${double.parse(order['discount'] ?? '0').toStringAsFixed(2)}',
+                            isRed: true),
                         _divider(),
-                        _rowItem('Total Paid', 'USD ${double.parse(order['total'] ?? '0').toStringAsFixed(2)}', isBold: true),
+                        _rowItem('Total Paid',
+                            'USD ${double.parse(order['total'] ?? '0').toStringAsFixed(2)}',
+                            isBold: true),
                       ],
                     ),
                   ],
                 ),
-
-                Text.strong('Items Ordered', dartStyle: const DartStyle(fontSize: '14px', color: '#0f172a')),
+                Text.strong('Items Ordered',
+                    dartStyle:
+                        const DartStyle(fontSize: '14px', color: '#0f172a')),
                 DataTable(
                   columns: const [
                     TableColumn(key: 'name', label: 'Product'),
@@ -864,10 +933,13 @@ class CustomerDashboardPage extends StatefulComponent {
                       TableRowData(
                         key: item['name'],
                         cells: {
-                          'name': Text.strong(item['name'] ?? '', dartStyle: const DartStyle(fontSize: '13px')),
+                          'name': Text.strong(item['name'] ?? '',
+                              dartStyle: const DartStyle(fontSize: '13px')),
                           'price': Text.span('USD ${item['price']}'),
                           'qty': Text.span(item['quantity']?.toString() ?? '1'),
-                          'subtotal': Text.strong('USD ${(double.parse(item['price'] ?? '0') * int.parse(item['quantity']?.toString() ?? '1')).toStringAsFixed(2)}', dartStyle: const DartStyle(fontSize: '13px')),
+                          'subtotal': Text.strong(
+                              'USD ${(double.parse(item['price'] ?? '0') * int.parse(item['quantity']?.toString() ?? '1')).toStringAsFixed(2)}',
+                              dartStyle: const DartStyle(fontSize: '13px')),
                         },
                       ),
                   ],
@@ -882,7 +954,8 @@ class CustomerDashboardPage extends StatefulComponent {
 
   View _orderTimeline(Map<String, String> order) {
     final status = order['fulfillmentStatus'] ?? 'unfulfilled';
-    final isPaid = order['paymentStatus'] == 'paid' || order['status'] == 'paid';
+    final isPaid =
+        order['paymentStatus'] == 'paid' || order['status'] == 'paid';
     final isShipped = status == 'delivered';
 
     return Container(
@@ -896,7 +969,12 @@ class CustomerDashboardPage extends StatefulComponent {
         gap: '12px',
       ),
       children: [
-        Text.strong('Order Timeline', dartStyle: const DartStyle(fontSize: '13px', color: '#475569', display: Display.block, margin: EdgeInsets.all(0))),
+        Text.strong('Order Timeline',
+            dartStyle: const DartStyle(
+                fontSize: '13px',
+                color: '#475569',
+                display: Display.block,
+                margin: EdgeInsets.all(0))),
         Timeline(
           items: [
             TimelineItem(
@@ -906,13 +984,21 @@ class CustomerDashboardPage extends StatefulComponent {
             ),
             TimelineItem(
               title: 'Payment Processed',
-              description: isPaid ? 'Payment verified successfully.' : 'Awaiting invoice payment settlement.',
+              description: isPaid
+                  ? 'Payment verified successfully.'
+                  : 'Awaiting invoice payment settlement.',
               tone: isPaid ? Tone.success : Tone.warning,
             ),
             TimelineItem(
               title: 'Shipped & Handed Over',
-              description: isShipped ? 'Package delivered to recipient.' : (status == 'packed' ? 'Packed and awaiting carrier pickup.' : 'Under preparation.'),
-              tone: isShipped ? Tone.success : (status == 'packed' ? Tone.info : Tone.neutral),
+              description: isShipped
+                  ? 'Package delivered to recipient.'
+                  : (status == 'packed'
+                      ? 'Packed and awaiting carrier pickup.'
+                      : 'Under preparation.'),
+              tone: isShipped
+                  ? Tone.success
+                  : (status == 'packed' ? Tone.info : Tone.neutral),
             ),
           ],
         ),
@@ -942,7 +1028,8 @@ class CustomerDashboardPage extends StatefulComponent {
     return [];
   }
 
-  View _rowItem(String label, String val, {bool isRed = false, bool isBold = false}) {
+  View _rowItem(String label, String val,
+      {bool isRed = false, bool isBold = false}) {
     return Row(
       dartStyle: const DartStyle(
         display: Display.flex,
@@ -951,7 +1038,8 @@ class CustomerDashboardPage extends StatefulComponent {
         margin: EdgeInsets.only(bottom: '4px'),
       ),
       children: [
-        Text.span(label, dartStyle: const DartStyle(fontSize: '12px', color: '#64748b')),
+        Text.span(label,
+            dartStyle: const DartStyle(fontSize: '12px', color: '#64748b')),
         Text.span(
           val,
           dartStyle: DartStyle(

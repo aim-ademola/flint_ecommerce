@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  flint_commerce_starter:
+    build: 
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        APP_PORT: 3000
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - FLINT_HOT=0
+      - PORT=3000
+    restart: unless-stopped

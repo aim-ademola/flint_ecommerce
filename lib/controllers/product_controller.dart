@@ -1,6 +1,5 @@
 import 'package:flint_dart/flint_dart.dart';
 import 'package:flint_commerce_starter/models/product_model.dart';
-import 'package:flint_commerce_starter/models/category_model.dart';
 
 /// Handles all product CRUD operations for the admin panel.
 class ProductController extends Controller {
@@ -60,12 +59,16 @@ class ProductController extends Controller {
     try {
       final id = req.params['id'];
       if (id == null || id.isEmpty) {
-        return res.status(400).json({'status': 'error', 'message': 'Product ID is required.'});
+        return res
+            .status(400)
+            .json({'status': 'error', 'message': 'Product ID is required.'});
       }
 
       final product = await Product().find(id);
       if (product == null) {
-        return res.status(404).json({'status': 'error', 'message': 'Product not found.'});
+        return res
+            .status(404)
+            .json({'status': 'error', 'message': 'Product not found.'});
       }
 
       final body = await req.json();
@@ -76,12 +79,19 @@ class ProductController extends Controller {
         updates['slug'] = _toSlug(updates['name'] as String);
       }
       if (body['sku'] != null) updates['sku'] = body['sku'].toString().trim();
-      if (body['description'] != null) updates['description'] = body['description'].toString().trim();
+      if (body['description'] != null)
+        updates['description'] = body['description'].toString().trim();
       if (body['status'] != null) updates['status'] = body['status'].toString();
-      if (body['price'] != null) updates['price'] = double.tryParse(body['price'].toString()) ?? product.price;
-      if (body['inventory'] != null) updates['inventory'] = int.tryParse(body['inventory'].toString()) ?? product.inventory;
-      if (body['category'] != null) updates['category'] = body['category'].toString().trim();
-      if (body['imageUrl'] != null) updates['image_url'] = body['imageUrl'].toString().trim();
+      if (body['price'] != null)
+        updates['price'] =
+            double.tryParse(body['price'].toString()) ?? product.price;
+      if (body['inventory'] != null)
+        updates['inventory'] =
+            int.tryParse(body['inventory'].toString()) ?? product.inventory;
+      if (body['category'] != null)
+        updates['category'] = body['category'].toString().trim();
+      if (body['imageUrl'] != null)
+        updates['image_url'] = body['imageUrl'].toString().trim();
 
       await product.update(data: updates);
       final updated = await Product().find(id);
@@ -102,12 +112,16 @@ class ProductController extends Controller {
     try {
       final id = req.params['id'];
       if (id == null || id.isEmpty) {
-        return res.status(400).json({'status': 'error', 'message': 'Product ID is required.'});
+        return res
+            .status(400)
+            .json({'status': 'error', 'message': 'Product ID is required.'});
       }
 
       final product = await Product().find(id);
       if (product == null) {
-        return res.status(404).json({'status': 'error', 'message': 'Product not found.'});
+        return res
+            .status(404)
+            .json({'status': 'error', 'message': 'Product not found.'});
       }
 
       await product.delete();
